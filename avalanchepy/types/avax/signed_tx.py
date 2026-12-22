@@ -2,7 +2,7 @@ import hashlib
 from typing import ClassVar, Tuple
 
 from avalanchepy.types.avax.credential import Credential
-from avalanchepy.types.codecs import PVM_CODEC
+from avalanchepy.types.codecs import DEFAULT_CODEC_VERSION, PVM_CODEC
 from avalanchepy.types.primitives.constants import TypeSymbols
 from avalanchepy.types.primitives.id import Id
 from avalanchepy.types.primitives.list_struct import ListStruct, deserialize_list
@@ -35,5 +35,7 @@ class SignedTx(Seder):
         return data
 
     def id(self) -> Id:
-        data = self.serialize(PVM_CODEC)
+        # TxID = sha256(signed bytes), where signed bytes include the 2-byte codec version.
+        # https://github.com/ava-labs/avalanchego/blob/0e994f68ab7e8b52e8c625d1fda6553e3455b400/vms/platformvm/txs/tx.go#L67
+        data = DEFAULT_CODEC_VERSION.serialize(PVM_CODEC) + self.serialize(PVM_CODEC)
         return Id(value=hashlib.sha256(data).digest())

@@ -1,5 +1,8 @@
+import hashlib
+
 from avalanchepy.types.avax.signed_tx import SignedTx
 from avalanchepy.types.codecs import PVM_CODEC
+from avalanchepy.types.primitives.id import Id
 from avalanchepy.types.utils import pack_codec_direct, unpack_codec_direct
 
 
@@ -84,3 +87,7 @@ def test_base_tx():
 
     assert len(leftover) == 0
     assert pack_codec_direct(PVM_CODEC, tx) == data
+
+    # TxID = sha256 of the full signed bytes, including the 2-byte codec version
+    assert tx.id() == Id(value=hashlib.sha256(data).digest())
+    assert tx.id() != Id(value=hashlib.sha256(data[len(codec_id_data) :]).digest())
