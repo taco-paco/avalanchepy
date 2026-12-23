@@ -45,7 +45,7 @@ Status: ✅ implemented · ⬜ missing · — not user-issuable (block-builder i
 | 15 | 0x0f | CreateChainTx | ⬜ | yes |
 | 16 | 0x10 | CreateSubnetTx | ⬜ | yes |
 | 17 | 0x11 | ImportTx | ⬜ | yes |
-| 18 | 0x12 | ExportTx | ⬜ | yes |
+| 18 | 0x12 | ExportTx | ✅ `ExportTx` (serialization + signers; no builder) | yes |
 | 19 | 0x13 | AdvanceTimeTx | ⬜ | — |
 | 20 | 0x14 | RewardValidatorTx | ⬜ | — |
 | 21 | 0x15 | StakeableLockIn | ✅ `StakeableLockIn` | |

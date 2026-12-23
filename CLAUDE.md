@@ -1,7 +1,7 @@
 # avalanchepy
 
 Python library for Avalanche **P-Chain** binary tx serialization, UTXO spend calculation and JSON-RPC issuance.
-Today it supports exactly one unsigned tx type end to end: `AddPermissionlessDelegatorTx` (codec ID 26).
+End to end (with a builder) it supports one unsigned tx type: `AddPermissionlessDelegatorTx` (codec ID 26). Serialization + signer extraction only: `ExportTx` (18). Per-type status is in `docs/tx-format-reference.md`.
 The long-term goal is to cover all user-issuable P-Chain txs. See `docs/roadmap-notes.md`.
 
 ## Ground rules
