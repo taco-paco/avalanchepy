@@ -43,6 +43,6 @@ class Utxo(BaseModel, Seder):
         if isinstance(self.output, Secp256k1TransferOutput):
             return self.output.output_owners
         elif isinstance(self.output, StakeableLockOut):
-            return self.transferable_output.output_owners
+            return self.output.transferable_output.output_owners
         else:
             return self.output

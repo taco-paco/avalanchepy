@@ -1,5 +1,16 @@
+from avalanchepy.types.avax.outputs.secp256k1_output_owners import Secp256k1OutputOwners
+from avalanchepy.types.avax.outputs.secp256k1_transfer_output import (
+    Secp256k1TransferOutput,
+)
+from avalanchepy.types.avax.outputs.stakeable_lock_out import StakeableLockOut
 from avalanchepy.types.avax.utxo import Utxo
+from avalanchepy.types.avax.utxoid import UtxoId
 from avalanchepy.types.codecs import PVM_CODEC
+from avalanchepy.types.primitives.address import Address
+from avalanchepy.types.primitives.id import Id
+from avalanchepy.types.primitives.list_struct import ListStruct
+from avalanchepy.types.primitives.long import Long
+from avalanchepy.types.seder import Int
 from avalanchepy.types.utils import pack_codec_direct, unpack_codec_direct
 
 
@@ -166,3 +177,23 @@ def test_utxo_2():
     (utxo, leftover) = Utxo.deserialize(data, PVM_CODEC)
     assert len(leftover) == 0
     assert utxo.serialize(PVM_CODEC) == data
+
+
+def test_get_output_owners():
+    owners = Secp256k1OutputOwners(
+        locktime=Long(value=0),
+        threshold=Int(value=1),
+        addresses=ListStruct[Address](list=[Address(value=bytes(range(20)))]),
+    )
+    transfer_output = Secp256k1TransferOutput(amount=Long(value=1_000), output_owners=owners)
+    utxo_id = UtxoId(id=Id(value=bytes(32)), output_idx=Int(value=0))
+    asset_id = Id(value=bytes(range(32)))
+
+    outputs = [
+        transfer_output,
+        StakeableLockOut(locktime=Long(value=2_000_000_000), transferable_output=transfer_output),
+        owners,
+    ]
+    for output in outputs:
+        utxo = Utxo(utxo_id=utxo_id, asset_id=asset_id, output=output)
+        assert utxo.get_output_owners() == owners
