@@ -8,7 +8,7 @@ Each layer unlocks the txs listed for it. Layout details are in `tx-format-refer
 
 | Layer | New building blocks | Unlocks (serialization only) |
 |---|---|---|
-| 0. Foundations | fix B1–B4; `StakeableLockIn` (21); widen `TransferableInput.input`; packaging P1 | correct delegator flow |
+| 0. Foundations | ~~fix B1–B4; `StakeableLockIn` (21); widen `TransferableInput.input`~~ (done); packaging P1; test T1 | correct delegator flow |
 | 1. Plain | `Bytes`, `String` primitives | BaseTx (34, already registered), ImportTx (17), ExportTx (18), CreateSubnetTx (16) |
 | 2. Subnet auth | `secp256k1fx.Input` (10) as SubnetAuth; auth-credential hook in `Signable` | AddSubnetValidatorTx (13), RemoveSubnetValidatorTx (23), CreateChainTx (15), TransferSubnetOwnershipTx (33) |
 | 3. BLS | `ProofOfPossession`, `Signer` (28), `SignerEmpty` (27) | **AddPermissionlessValidatorTx (25)** |

@@ -19,7 +19,7 @@ Poetry's global install on this machine is broken (its venv points to a removed 
 ```sh
 python3.11 -m venv .venv            # .venv is NOT yet in .gitignore — add it, or use a path outside the repo
 .venv/bin/pip install pydantic requests bech32==1.2.0 base58==2.1.1 pytest pytest-mock
-.venv/bin/python -m pytest -q -p no:cacheprovider          # 41 tests, all pass as of 2026-12-22
+.venv/bin/python -m pytest -q -p no:cacheprovider          # 48 tests, all pass as of 2026-12-23
 .venv/bin/python -m pytest -q tests/types/avax/test_add_permissionless_delegator_tx.py   # single file
 ```
 
@@ -55,7 +55,7 @@ Two ways to embed a child:
 ## Adding a new tx type (checklist)
 
 1. Read the layout in `docs/tx-format-reference.md`, then confirm it against avalanchejs `src/serializable/pvm/<tx>.ts` (`toBytes`/`fromBytes`) and the Go struct (`serialize:"true"` field order).
-2. Add any missing helper types first (e.g. `secp256k1fx.Input` = SubnetAuth (ID 10), `StakeableLockIn` (21), `Signer`/`SignerEmpty` (28/27), `Bytes`, `String`, `PChainOwner`, `L1Validator`).
+2. Add any missing helper types first (e.g. `secp256k1fx.Input` = SubnetAuth (ID 10), `Signer`/`SignerEmpty` (28/27), `Bytes`, `String`, `PChainOwner`, `L1Validator`).
 3. Create `avalanchepy/types/avax/<snake_name>.py`. Set `_type` to the matching `TypeSymbols` member, and implement `serialize`, `deserialize` and `get_signers` if signable.
 4. Register the class **at its exact index** in `PVM_CODEC` (`types/codecs.py`). Update the gap padding comments.
 5. Test: dump the avalanchejs fixture bytes, then assert a direct round-trip, a `pack_prefix` round-trip with `[0,0,0,<id>]`, and a `pack_codec`/`unpack_codec` round-trip. Mirror `tests/types/avax/test_add_permissionless_delegator_tx.py`.
@@ -68,7 +68,7 @@ Two ways to embed a child:
 - `avax.BaseTx` is registered directly as PVM ID 34 (avalanchejs wraps it in `pvm.BaseTx`). The bytes are identical.
 - Unsigned bytes to sign = `codec_version(2) ‖ type_id(4) ‖ tx_body`, i.e. `pack_codec(PVM_CODEC, tx)`. Signature = 65-byte recoverable secp256k1 over `sha256(unsigned bytes)`. One `Credential` per input in input order, then auth credentials (SubnetAuth/DisableAuth/Auth) **last**.
 - `issue_tx` sends `0x` + hex(`signed_bytes ‖ sha256(signed_bytes)[-4:]`) (avalanchego "hex" encoding requires that checksum).
-- Several confirmed bugs exist. Read `docs/known-issues.md` before touching the builder, `Utxo`, or `SignedTx.id()`.
+- Open bugs and gaps (notably the hardcoded static fee, B5) are tracked in `docs/known-issues.md`. Read it before touching the builder.
 
 ## Docs index
 

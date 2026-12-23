@@ -1,29 +1,8 @@
 # Known issues & gaps
 
-Found during the 2026-12-22 review. **None are fixed yet** (the repo was in a docs-only phase). Each entry has: where, what, evidence, impact.
+Found during the 2026-12-22 review. B1–B4 are fixed (see the end of this file). Everything else is open. Each entry has: where, what, evidence, impact.
 
 ## Confirmed bugs
-
-### B1. `SignedTx.id()` omits the codec version: wrong tx ID
-- `avalanchepy/types/avax/signed_tx.py` `id()` hashes `self.serialize(PVM_CODEC)`.
-- Go `vms/platformvm/txs/tx.go: SetBytes` uses `TxID = sha256(signedBytes)`, where `signedBytes = Codec.Marshal(CodecVersion, tx)`, which **includes** the 2-byte version.
-- Fix direction: `sha256(pack_codec_direct(PVM_CODEC, self))`.
-- Impact: any locally computed tx ID won't match the chain's.
-
-### B2. Locked UTXOs are spent with the wrong input type
-- `transaction_builder/use_spendable_locked_utxo.py` builds a plain `Secp256k1TransferInput` for a `StakeableLockOut` UTXO.
-- avalanchejs `useSpendableLockedUTXOs.ts` wraps it as `StakeableLockIn(locktime, TransferInput)` (type 21). avalanchego verifies that the input type matches the UTXO's output type.
-- `StakeableLockIn` doesn't exist in the repo yet, and `TransferableInput.input` is typed as `Secp256k1TransferInput` only.
-- Impact: any delegation that consumes still-locked stakeable UTXOs is rejected by the node.
-
-### B3. `Utxo.get_output_owners()` crashes for `StakeableLockOut`
-- `types/avax/utxo.py` uses `return self.transferable_output.output_owners`. `Utxo` has no such attribute.
-- Should be `self.output.transferable_output.output_owners`.
-- Impact: `get_signers()` raises `AttributeError` when any input spends a locked UTXO.
-
-### B4. `use_unlocked_utxo` typo crashes on lock-expired UTXOs
-- `transaction_builder/use_unlocked_utxo.py`: `params.options.minIssuanceTime` should be `min_issuance_time`.
-- Impact: `AttributeError` whenever the UTXO set contains any `StakeableLockOut`.
 
 ### B5. Hardcoded static fee
 - `build_add_permissionless_delegator_tx` burns a fixed `10000` nAVAX.
@@ -36,8 +15,8 @@ Found during the 2026-12-22 review. **None are fixed yet** (the repo was in a do
 Open tests for the locked-UTXO (`StakeableLockIn`) path, found while fixing B2. Each one must be added. Don't drop them.
 
 - [ ] **T1. Delegator tx round-trip with a `StakeableLockIn` input.** Goes in `tests/types/avax/test_add_permissionless_delegator_tx.py`. avalanchejs has no fixture with this input, so build the vector from `TEST_ADD_PERMISSIONALESS_DELEGATOR_TX_RAW` with one input's `TransferInput` (type 5) swapped for `StakeableLockIn` (type 21) bytes (`stakeableLockInBytes()`). Assert deserialize → serialize is byte-identical, plus the `pack_prefix` and `pack_codec` variants. Not blocked.
-- [ ] **T2. End-to-end `build_add_permissionless_delegator_tx` with a still-locked UTXO** (plus an unlocked UTXO for the fee). Assert the locked input is `StakeableLockIn` with the UTXO's locktime, the stake outputs are `StakeableLockOut`, and the amounts are correct. Goes in `tests/transaction_builder/test_avax_transaction_builder.py`. **Blocked by B4** (the build currently crashes with `AttributeError: minIssuanceTime`). Add it on the B4 branch.
-- [x] **T3. `get_signers()` on a delegator tx that spends a locked UTXO.** Done with the B3 fix: `test_get_signers_with_locked_utxo` in `tests/types/avax/test_add_permissionless_delegator_tx.py`. The tx is built by hand because the builder is still blocked by B4.
+- [x] **T2. End-to-end `build_add_permissionless_delegator_tx` with a still-locked UTXO.** Done with the B4 fix: `test_build_add_permissionless_delegator_tx_with_locked_utxo` in `tests/transaction_builder/test_avax_transaction_builder.py`. It also checks value conservation, a codec round-trip of the built tx, and `get_signers()`.
+- [x] **T3. `get_signers()` on a delegator tx that spends a locked UTXO.** Done with the B3 fix: `test_get_signers_with_locked_utxo` in `tests/types/avax/test_add_permissionless_delegator_tx.py`.
 
 ## Gaps / limitations
 
@@ -59,3 +38,10 @@ Open tests for the locked-UTXO (`StakeableLockIn`) path, found while fixing B2. 
 - **P4.** Poetry's global install on the dev machine is broken (it references a removed Python 3.13 brew framework). Use a plain venv (see `CLAUDE.md`).
 - **P5.** `.venv` isn't in `.gitignore`. `build/`, `dist/`, `*.egg-info` and `.idea/` exist in the working tree (they are ignored).
 - **P6.** Module name typo `avalanchepy/contants.py`. Renaming it is a public-API change.
+
+## Fixed
+
+- **B1.** `SignedTx.id()` left out the 2-byte codec version, so locally computed tx IDs didn't match the chain's. It now hashes the full signed bytes, as avalanchego's `txs/tx.go: SetBytes` does. Commit `50cb14b`.
+- **B2.** Still-locked `StakeableLockOut` UTXOs were spent with a plain `TransferInput`, which the node rejects. Added `StakeableLockIn` (type 21); `use_spendable_locked_utxo` now wraps those inputs with the UTXO's locktime. Commit `3f0ecf5`.
+- **B3.** `Utxo.get_output_owners()` raised `AttributeError` for `StakeableLockOut`, which broke `get_signers()` for locked inputs. Commit `e9708b8`.
+- **B4.** A typo in `use_unlocked_utxo` (`options.minIssuanceTime` instead of `min_issuance_time`) raised `AttributeError` whenever the UTXO set held any `StakeableLockOut`. So no delegation involving locked UTXOs could be built. Branch `fix/unlocked-utxo-min-issuance-time`.

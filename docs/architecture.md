@@ -72,8 +72,8 @@ A port of avalanchejs's **pre-Etna** `vms/utils/calculateSpend` + `vms/pvm/utxoC
 
 `spend(utxos, from_addresses, amounts_to_burn, amounts_to_stake, options)` folds these over `(UtxoCalculationState, UtxoCalculationResult)`:
 
-1. `use_spendable_locked_utxo`: `StakeableLockOut` UTXOs whose locktime is still in the future can only be **staked**. Each creates an input, a locked stake output, and locked change for any excess.
-2. `use_unlocked_utxo`: `TransferOutput` UTXOs (and `StakeableLockOut` whose lock expired) pay the burn first, then the stake. Stake/change outputs go to `from_addresses[0]` with threshold 1.
+1. `use_spendable_locked_utxo`: `StakeableLockOut` UTXOs whose locktime is still in the future can only be **staked**. Each creates a `StakeableLockIn` input (carrying the UTXO's locktime), a locked stake output, and locked change for any excess.
+2. `use_unlocked_utxo`: `TransferOutput` UTXOs (and `StakeableLockOut` whose lock expired, i.e. `locktime <= min_issuance_time`) are spent with a plain `TransferInput`. They pay the burn first, then the stake. Stake/change outputs go to `from_addresses[0]` with threshold 1.
 3. `use_consolidate_output`: merges outputs with the same asset + owners (+ locktime).
 4. `verify`: raises `InsufficientFundsError` if any burn/stake amount remains.
 5. `post_processing`: sorts inputs by `UtxoId`, and outputs by `(asset_id, serialized bytes)`. Avalanche requires canonical ordering.

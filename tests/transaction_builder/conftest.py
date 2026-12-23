@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional
 
@@ -53,6 +54,32 @@ def get_utxo(amount: Long, asset_id: Id = TEST_AVAX_ASSET_ID):
                 locktime=Long(value=0),
                 threshold=Int(value=1),
                 addresses=ListStruct[Address](list=[TEST_OWNER_X_ADDRESS]),
+            ),
+        ),
+    )
+
+
+def get_stakeable_locked_utxo(
+    id: Id,
+    amount: Long,
+    locktime: Optional[Long] = None,
+    asset_id: Id = TEST_AVAX_ASSET_ID,
+) -> Utxo:
+    if locktime is None:
+        locktime = Long(value=int(datetime.now(timezone.utc).timestamp()))
+
+    return Utxo(
+        utxo_id=UtxoId(id=id, output_idx=Int(value=0)),
+        asset_id=asset_id,
+        output=StakeableLockOut(
+            locktime=locktime,
+            transferable_output=Secp256k1TransferOutput(
+                amount=amount,
+                output_owners=Secp256k1OutputOwners(
+                    locktime=Long(value=0),
+                    threshold=Int(value=1),
+                    addresses=ListStruct[Address](list=[TEST_OWNER_X_ADDRESS]),
+                ),
             ),
         ),
     )

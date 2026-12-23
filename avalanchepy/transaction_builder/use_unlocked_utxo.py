@@ -44,7 +44,7 @@ def use_unlocked_utxo(
         if output is None:
             return None
 
-        if params.options.minIssuanceTime < output.locktime.value:
+        if params.options.min_issuance_time < output.locktime.value:
             return None
 
         transferable_output = output.transferable_output

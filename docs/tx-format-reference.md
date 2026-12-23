@@ -48,7 +48,7 @@ Status: ✅ implemented · ⬜ missing · — not user-issuable (block-builder i
 | 18 | 0x12 | ExportTx | ⬜ | yes |
 | 19 | 0x13 | AdvanceTimeTx | ⬜ | — |
 | 20 | 0x14 | RewardValidatorTx | ⬜ | — |
-| 21 | 0x15 | StakeableLockIn | ⬜ (**needed now**, see known-issues) | |
+| 21 | 0x15 | StakeableLockIn | ✅ `StakeableLockIn` | |
 | 22 | 0x16 | StakeableLockOut | ✅ `StakeableLockOut` | |
 | 23 | 0x17 | RemoveSubnetValidatorTx | ⬜ | yes |
 | 24 | 0x18 | TransformSubnetTx | ⬜ | disabled after Etna (parse-only) |
@@ -78,13 +78,13 @@ Notation: `→` means field order. `P(x)` means x is **prefix-packed** (u32 type
 |---|---|---|
 | avax.BaseTx | network_id u32 → blockchain_id Id → outputs []TransferableOutput → inputs []TransferableInput → memo Bytes (u32 len; **must be empty since Durango**) | ✅ (memo modeled as `ListStruct[Byte]`, which is wire-identical) |
 | TransferableOutput | asset_id Id → P(output: TransferOutput \| StakeableLockOut) | ✅ |
-| TransferableInput | tx_id Id → output_index u32 → asset_id Id → P(input: TransferInput \| StakeableLockIn) | ✅ partial (TransferInput only) |
+| TransferableInput | tx_id Id → output_index u32 → asset_id Id → P(input: TransferInput \| StakeableLockIn) | ✅ |
 | TransferOutput (7) | amount u64 → locktime u64 → threshold u32 → addresses []Address (sorted) | ✅ |
 | OutputOwners (11) | locktime u64 → threshold u32 → addresses []Address (sorted) | ✅ |
 | TransferInput (5) | amount u64 → sig_indices []u32 (sorted) | ✅ |
 | Input (10) | sig_indices []u32 (sorted, unique) | ⬜ |
 | StakeableLockOut (22) | locktime u64 → P(TransferOutput) | ✅ |
-| StakeableLockIn (21) | locktime u64 → P(TransferInput) | ⬜ |
+| StakeableLockIn (21) | locktime u64 → P(TransferInput) | ✅ |
 | Validator | node_id NodeId(20) → start u64 → end u64 → weight u64 (44 B) | ✅ |
 | SubnetValidator | Validator → subnet_id Id | ✅ |
 | ProofOfPossession | public_key [48] → signature [96] (144 B, raw, no prefix) | ⬜ |
