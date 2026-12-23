@@ -58,7 +58,7 @@ Status: ✅ implemented · ⬜ missing · — not user-issuable (block-builder i
 | 28 | 0x1c | signer.ProofOfPossession | ⬜ | |
 | 29–32 | | *(skipped: Banff blocks)* | | |
 | 33 | 0x21 | TransferSubnetOwnershipTx | ⬜ | yes |
-| 34 | 0x22 | BaseTx | ✅ (`avax.BaseTx` registered directly) | yes |
+| 34 | 0x22 | BaseTx | ✅ (`avax.BaseTx` registered directly; standalone serialization + signers; no builder) | yes |
 | 35 | 0x23 | ConvertSubnetToL1Tx | ⬜ | yes (Etna) |
 | 36 | 0x24 | RegisterL1ValidatorTx | ⬜ | yes (Etna) |
 | 37 | 0x25 | SetL1ValidatorWeightTx | ⬜ | yes (Etna) |
