@@ -31,6 +31,14 @@ Found during the 2026-12-22 review. **None are fixed yet** (the repo was in a do
 - Impact: txs may be underpaid and rejected, or need to be overpaid.
 - Mitigation: Etna-builder port (prerequisite for every new tx type).
 
+## Test coverage TODOs (must close)
+
+Open tests for the locked-UTXO (`StakeableLockIn`) path, found while fixing B2. Each one must be added. Don't drop them.
+
+- [ ] **T1. Delegator tx round-trip with a `StakeableLockIn` input.** Goes in `tests/types/avax/test_add_permissionless_delegator_tx.py`. avalanchejs has no fixture with this input, so build the vector from `TEST_ADD_PERMISSIONALESS_DELEGATOR_TX_RAW` with one input's `TransferInput` (type 5) swapped for `StakeableLockIn` (type 21) bytes (`stakeableLockInBytes()`). Assert deserialize → serialize is byte-identical, plus the `pack_prefix` and `pack_codec` variants. Not blocked.
+- [ ] **T2. End-to-end `build_add_permissionless_delegator_tx` with a still-locked UTXO** (plus an unlocked UTXO for the fee). Assert the locked input is `StakeableLockIn` with the UTXO's locktime, the stake outputs are `StakeableLockOut`, and the amounts are correct. Goes in `tests/transaction_builder/test_avax_transaction_builder.py`. **Blocked by B4** (the build currently crashes with `AttributeError: minIssuanceTime`). Add it on the B4 branch.
+- [ ] **T3. `get_signers()` on a delegator tx that spends a locked UTXO.** Assert the right owner addresses come back for each input. **Blocked by B3** (`Utxo.get_output_owners()` crashes on `StakeableLockOut`). Add it on the B3 branch.
+
 ## Gaps / limitations
 
 - **G1.** `SpendOptions.change_addresses`, `threshold`, `locktime` are ignored. Change and stake owners are always `from_addresses[0]` with threshold 1.

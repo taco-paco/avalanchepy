@@ -12,6 +12,7 @@ from avalanchepy.transaction_builder.types import (
 from avalanchepy.transaction_builder.use_spendable_locked_utxo import (
     use_spendable_locked_utxo,
 )
+from avalanchepy.types.avax.inputs.stakeable_lock_in import StakeableLockIn
 from avalanchepy.types.avax.outputs.secp256k1_output_owners import Secp256k1OutputOwners
 from avalanchepy.types.avax.outputs.secp256k1_transfer_output import (
     Secp256k1TransferOutput,
@@ -167,6 +168,11 @@ def test_stake_covered():
     assert result.inputs[0].amount() == stakeable_utxo_amount1
     assert result.inputs[1].utxo_id.id == TEST_UTXO_ID_2
     assert result.inputs[1].amount() == stakeable_utxo_amount2
+
+    # still-locked UTXOs must be spent via StakeableLockIn carrying the UTXO's locktime
+    for tx_input, utxo in zip(result.inputs, [utxo1, utxo2]):
+        assert isinstance(tx_input.input, StakeableLockIn)
+        assert tx_input.input.locktime == utxo.output.locktime
 
 
 def test_mixed_asset_ids():

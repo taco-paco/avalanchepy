@@ -9,6 +9,7 @@ from avalanchepy.transaction_builder.utils import try_cast_output_type
 from avalanchepy.types.avax.inputs.secp256k1_transfer_input import (
     Secp256k1TransferInput,
 )
+from avalanchepy.types.avax.inputs.stakeable_lock_in import StakeableLockIn
 from avalanchepy.types.avax.inputs.transferable_input import TransferableInput
 from avalanchepy.types.avax.outputs.secp256k1_transfer_output import (
     Secp256k1TransferOutput,
@@ -58,14 +59,17 @@ def use_spendable_locked_utxo(
         if sigs is None:
             continue
 
-        # as an input we get an amount
+        # still-locked UTXO must be consumed by a StakeableLockIn with the same locktime
         current_results.inputs.append(
             TransferableInput(
                 utxo_id=stakeable_utxo.utxo.utxo_id,
                 asset_id=asset_id,
-                input=Secp256k1TransferInput(
-                    amount=transferable_output.amount,
-                    address_indices=ListStruct[Int](list=[Int(value=sig) for sig in sigs]),
+                input=StakeableLockIn(
+                    locktime=stakeable_output.locktime,
+                    transferable_input=Secp256k1TransferInput(
+                        amount=transferable_output.amount,
+                        address_indices=ListStruct[Int](list=[Int(value=sig) for sig in sigs]),
+                    ),
                 ),
             )
         )

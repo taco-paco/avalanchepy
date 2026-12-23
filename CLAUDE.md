@@ -6,6 +6,7 @@ The long-term goal is to cover all user-issuable P-Chain txs. See `docs/roadmap-
 
 ## Ground rules
 
+- **NEVER write or modify files through the shell.** No heredocs, `cat >`/`>>`, `echo >`, `sed -i`, `python -c`/inline scripts, `tee`, or similar. Every file change must go through the **Edit/Write tools**, so it shows up as an explicit write request the user can review. Bash is only for reading, running tests, and git.
 - **Do not change code without an agreed plan.** The repo is in a planning phase. Edits to `avalanchepy/` or `tests/` need explicit go-ahead from the user. Docs (`CLAUDE.md`, `docs/`) are fine.
 - **Byte-exactness is the whole job.** Every serializer must round-trip a reference vector: `deserialize(bytes) → obj → serialize(obj) == bytes`. Never "fix" a test vector to match the code.
 - **Reference order of trust:** avalanchego Go source (consensus truth) > avalanchejs (`src/serializable/**`, fixtures) > the docs page. The docs page has known typos (see `docs/tx-format-reference.md` §Spec caveats).

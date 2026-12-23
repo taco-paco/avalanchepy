@@ -1,8 +1,22 @@
 from avalanchepy.types.avax.inputs.secp256k1_transfer_input import (
     Secp256k1TransferInput,
 )
+from avalanchepy.types.avax.inputs.stakeable_lock_in import StakeableLockIn
 from avalanchepy.types.avax.inputs.transferable_input import TransferableInput
 from avalanchepy.types.codecs import AVM_CODEC, PVM_CODEC
+
+# avalanchejs fixtures/pvm.ts: stakeableLockInBytes()
+STAKEABLE_LOCK_IN_DATA = bytes([
+    # locktime:
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x1e, 0x84, 0x80,
+    # inner input type_id (secp256k1fx.TransferInput):
+    0x00, 0x00, 0x00, 0x05,
+    # amount:
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x1e, 0x84, 0x80,
+    # address_indices length + [3, 2, 1]:
+    0x00, 0x00, 0x00, 0x03,
+    0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x01,
+])  # fmt: skip
 
 
 def test_secp2561_transfer_input():
@@ -62,4 +76,30 @@ def test_transferable_input_2():
 
     (input, leftover) = TransferableInput.deserialize(data, PVM_CODEC)
     assert len(leftover) == 0
+    assert input.serialize(PVM_CODEC) == data
+
+
+def test_stakeable_lock_in():
+    (input, leftover) = StakeableLockIn.deserialize(STAKEABLE_LOCK_IN_DATA, PVM_CODEC)
+    assert len(leftover) == 0
+    assert input.locktime.value == 2_000_000
+    assert input.amount.value == 2_000_000
+    assert [i.value for i in input.address_indices] == [3, 2, 1]
+    assert input.serialize(PVM_CODEC) == STAKEABLE_LOCK_IN_DATA
+
+    prefixed = bytes([0x00, 0x00, 0x00, 0x15]) + STAKEABLE_LOCK_IN_DATA
+    (input, leftover) = PVM_CODEC.unpack_prefix(prefixed)
+    assert len(leftover) == 0
+    assert isinstance(input, StakeableLockIn)
+    assert PVM_CODEC.pack_prefix(input) == prefixed
+
+
+def test_transferable_input_stakeable_lock_in():
+    utxo_id_and_asset = bytes(range(32)) + bytes([0x00, 0x00, 0x00, 0x01]) + bytes(range(32, 64))
+    data = utxo_id_and_asset + bytes([0x00, 0x00, 0x00, 0x15]) + STAKEABLE_LOCK_IN_DATA
+
+    (input, leftover) = TransferableInput.deserialize(data, PVM_CODEC)
+    assert len(leftover) == 0
+    assert isinstance(input.input, StakeableLockIn)
+    assert input.amount().value == 2_000_000
     assert input.serialize(PVM_CODEC) == data

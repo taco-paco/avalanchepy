@@ -6,6 +6,7 @@ from avalanchepy.types.avax.credential import Credential
 from avalanchepy.types.avax.inputs.secp256k1_transfer_input import (
     Secp256k1TransferInput,
 )
+from avalanchepy.types.avax.inputs.stakeable_lock_in import StakeableLockIn
 from avalanchepy.types.avax.outputs.secp256k1_output_owners import Secp256k1OutputOwners
 from avalanchepy.types.avax.outputs.secp256k1_transfer_output import (
     Secp256k1TransferOutput,
@@ -25,7 +26,8 @@ PVM_CODEC = Codec(
     + [Credential]  # 9
     + [None]  # 10
     + [Secp256k1OutputOwners]  # 11
-    + 10 * [None]  # 12 - 21
+    + 9 * [None]  # 12 - 20
+    + [StakeableLockIn]  # 21
     + [StakeableLockOut]  # 22
     + 3 * [None]  # 23 - 25
     + [AddPermissionlessDelegatorTx]  # 26
