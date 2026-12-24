@@ -7,14 +7,14 @@
 - P-Chain RPC API: https://build.avax.network/docs/rpcs/p-chain
 - ACP-77 (Etna, L1s / subnet conversion), ACP-103 (P-Chain dynamic fees), ACP-236 (auto-renewed staking, Helicon): https://build.avax.network/docs/acps
 
-## Local reference repos
+## Reference repos
 
-Root: `~/Documents/projects/blockchain/avalanche/`
+Clone them anywhere. Below, `<avalanchejs>` and `<avalanchego>` stand for your local clone paths. Permalinks in code comments pin these commits.
 
-| Repo | State (2026-12-22) | Notes |
+| Repo | Pinned commit (as used for the docs, 2026-12-22) | Notes |
 |---|---|---|
-| `avalanchejs` | `995034f`, Nov 2026, has `node_modules` | **Primary porting source.** Up to date, incl. IDs 40–42 |
-| `avalanchego` | `0e994f6`, v1.12.1+, Jan 2025 | Consensus truth, but **stale**: no Helicon (40–42). `git pull` before relying on it for new types |
+| [ava-labs/avalanchejs](https://github.com/ava-labs/avalanchejs) | `995034f` (Nov 2026) | **Primary porting source.** Includes IDs 40–42 |
+| [ava-labs/avalanchego](https://github.com/ava-labs/avalanchego) | `0e994f6` (v1.12.1+, Jan 2025) | Consensus truth. That commit predates Helicon (40–42), so use a newer one for those types |
 
 ### avalanchejs map
 
@@ -49,12 +49,12 @@ Root: `~/Documents/projects/blockchain/avalanche/`
 
 ## Dumping test vectors from avalanchejs fixtures
 
-This runs vitest from the avalanchejs dir but keeps the test file **outside** both repos (in a scratch dir), so neither repo is modified. Verified 2026-12-22 (node 20.20.2).
+This runs vitest from the avalanchejs dir (after `npm install` there) but keeps the test file **outside** both repos (in a scratch dir), so neither repo is modified.
 
 ```ts
-// <scratch>/vec/dump.test.ts
+// <scratch>/vec/dump.test.ts  — import paths must be absolute, since the file lives outside the repo
 import { test } from 'vitest';
-import * as pvm from '/Users/edwinpaco/Documents/projects/blockchain/avalanche/avalanchejs/src/fixtures/pvm';
+import * as pvm from '<avalanchejs>/src/fixtures/pvm';
 test('dump', () => {
   for (const name of ['importTxBytes', 'exportTxBytes', 'addPermissionlessValidatorTxBytes' /* ... */]) {
     console.log(name, Buffer.from((pvm as any)[name]()).toString('hex'));
@@ -63,7 +63,7 @@ test('dump', () => {
 ```
 
 ```sh
-cd ~/Documents/projects/blockchain/avalanche/avalanchejs
+cd <avalanchejs>
 npx vitest run --root <scratch>/vec        # --root must NOT be "/" (EPERM on /var)
 ```
 

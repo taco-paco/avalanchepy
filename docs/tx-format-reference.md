@@ -1,8 +1,8 @@
 # P-Chain transaction format reference
 
 Compiled 2026-12-22 from three sources, cross-checked:
-- **Go:** `~/Documents/projects/blockchain/avalanche/avalanchego/vms/platformvm/txs/` (local checkout is v1.12.1+, Jan 2025, so it **lacks IDs 40–42**)
-- **JS:** `~/Documents/projects/blockchain/avalanche/avalanchejs/src/serializable/pvm/` (Nov 2026, includes 40–42)
+- **Go:** avalanchego `vms/platformvm/txs/` at `0e994f6` (v1.12.1+, Jan 2025, which **predates IDs 40–42**)
+- **JS:** avalanchejs `src/serializable/pvm/` at `995034f` (Nov 2026, includes 40–42)
 - **Docs:** https://build.avax.network/docs/rpcs/p-chain/txn-format
 
 Where they disagree, Go > JS > Docs. All integers are **big-endian**.
