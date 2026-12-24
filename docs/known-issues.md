@@ -35,8 +35,8 @@ Open tests for the locked-UTXO (`StakeableLockIn`) path, found while fixing B2. 
 - **P1.** `pydantic` is imported everywhere but **not declared** in `pyproject.toml`.
 - **P2.** `secp256k1` is declared but never imported (signing is external). Consider removing it, or adding signing.
 - **P3.** No `[build-system]` table. The `[tool.poetry]` + `[project]` mix is half-migrated. Deps sit in a non-main poetry group (`avalanchepy`), so a plain `pip install .` won't pull them.
-- **P4.** Poetry's global install on the dev machine is broken (it references a removed Python 3.13 brew framework). Use a plain venv (see `CLAUDE.md`).
-- **P5.** `.venv` isn't in `.gitignore`. `build/`, `dist/`, `*.egg-info` and `.idea/` exist in the working tree (they are ignored).
+- **P4.** There's no documented, working one-command dev setup. Because of P1/P3, `poetry install` / `pip install .` don't pull all dependencies; contributors install them manually (see `CLAUDE.md`).
+- **P5.** `build/`, `dist/`, `*.egg-info` and `.idea/` exist in the working tree (they are ignored).
 - **P6.** Module name typo `avalanchepy/contants.py`. Renaming it is a public-API change.
 
 ## Fixed

@@ -14,14 +14,15 @@ The long-term goal is to cover all user-issuable P-Chain txs. See `docs/roadmap-
 
 ## Commands
 
-Poetry's global install on this machine is broken (its venv points to a removed Python 3.13). Use a plain venv:
+Use a Python ≥ 3.11 environment of your choice. `pyproject.toml` doesn't declare every runtime dependency yet (see `docs/known-issues.md` P1/P3), so install them explicitly:
 
 ```sh
-python3.11 -m venv .venv            # .venv is NOT yet in .gitignore — add it, or use a path outside the repo
-.venv/bin/pip install pydantic requests bech32==1.2.0 base58==2.1.1 pytest pytest-mock
-.venv/bin/python -m pytest -q -p no:cacheprovider          # 48 tests, all pass as of 2026-12-23
-.venv/bin/python -m pytest -q tests/types/avax/test_add_permissionless_delegator_tx.py   # single file
+pip install pydantic requests bech32==1.2.0 base58==2.1.1 pytest pytest-mock
+python -m pytest -q -p no:cacheprovider                                          # full suite
+python -m pytest -q tests/types/avax/test_add_permissionless_delegator_tx.py     # single file
 ```
+
+For Claude: use the developer's existing Python environment, and never create a venv. Don't install or upgrade packages in it without asking. If something is missing or incompatible, stop and report. Machine-specific setup (which env to use) belongs in an untracked `CLAUDE.local.md` or in memory, not in this file.
 
 - `pydantic` (v2) is imported everywhere but **missing from `pyproject.toml`**. `secp256k1` is declared but never imported, because signing happens outside this lib.
 - Python ≥ 3.11. Line length is ~120 (style from existing code). No linter config is committed.
