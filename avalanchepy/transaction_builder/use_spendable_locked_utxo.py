@@ -22,7 +22,7 @@ from avalanchepy.types.primitives.long import Long
 from avalanchepy.types.seder import Int
 
 
-# Based on https://github.com/ava-labs/avalanchejs/blob/06c8738c726ea774b26b54ce8dbdc6588fe137f6/src/vms/pvm/utxoCalculationFns/useSpendableLockedUTXOs.ts#L35 # noqa: E501
+# Based on https://github.com/ava-labs/avalanchejs/blob/06c8738c726ea774b26b54ce8dbdc6588fe137f6/src/vms/pvm/utxoCalculationFns/useSpendableLockedUTXOs.ts#L35
 def use_spendable_locked_utxo(
     params: UtxoCalculationParams, state: UtxoCalculationState, current_results: UtxoCalculationResult
 ) -> Tuple[UtxoCalculationState, UtxoCalculationResult]:

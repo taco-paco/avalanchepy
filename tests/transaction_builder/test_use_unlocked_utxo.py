@@ -1,4 +1,4 @@
-# Based on https://github.com/ava-labs/avalanchejs/blob/06c8738c726ea774b26b54ce8dbdc6588fe137f6/src/vms/pvm/utxoCalculationFns/useUnlockedUTXOs.test.ts # noqa: E501
+# Based on https://github.com/ava-labs/avalanchejs/blob/06c8738c726ea774b26b54ce8dbdc6588fe137f6/src/vms/pvm/utxoCalculationFns/useUnlockedUTXOs.test.ts
 
 from avalanchepy.transaction_builder.types import (
     SpendOptions,

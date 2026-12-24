@@ -69,7 +69,9 @@ def test_get_signers_with_locked_utxo():
         asset_id=asset_id,
         output=StakeableLockOut(
             locktime=locktime,
-            transferable_output=Secp256k1TransferOutput(amount=Long(value=5_000), output_owners=_owners([addr_b, addr_a])),
+            transferable_output=Secp256k1TransferOutput(
+                amount=Long(value=5_000), output_owners=_owners([addr_b, addr_a])
+            ),
         ),
     )
     unlocked_utxo = Utxo(

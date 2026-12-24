@@ -17,7 +17,7 @@ The long-term goal is to cover all user-issuable P-Chain txs. See `docs/roadmap-
 Use a Python ≥ 3.11 environment of your choice. `pyproject.toml` doesn't declare every runtime dependency yet (see `docs/known-issues.md` P1/P3), so install them explicitly:
 
 ```sh
-pip install pydantic requests bech32==1.2.0 base58==2.1.1 pytest pytest-mock
+pip install pydantic requests bech32==1.2.0 base58==2.1.1 pytest pytest-mock ruff==0.17.8
 python -m pytest -q -p no:cacheprovider                                          # full suite
 python -m pytest -q tests/types/avax/test_add_permissionless_delegator_tx.py     # single file
 ```
@@ -25,7 +25,14 @@ python -m pytest -q tests/types/avax/test_add_permissionless_delegator_tx.py    
 For Claude: use the developer's existing Python environment, and never create a venv. Don't install or upgrade packages in it without asking. If something is missing or incompatible, stop and report. Machine-specific setup (which env to use) belongs in an untracked `CLAUDE.local.md` or in memory, not in this file.
 
 - `pydantic` (v2) is imported everywhere but **missing from `pyproject.toml`**. `secp256k1` is declared but never imported, because signing happens outside this lib.
-- Python ≥ 3.11. Line length is ~120 (style from existing code). No linter config is committed.
+- Python ≥ 3.11.
+- **Lint/format: ruff** (pinned `0.17.8`; config in `pyproject.toml`: line length 120, rules `E,F,W,I,B,RUF100`). There are no pre-commit hooks. CI (`.github/workflows/lint.yml`) fails on any violation, so run both before committing:
+  ```sh
+  ruff check .              # lint   (ruff check --fix . to auto-fix)
+  ruff format --check .     # format (ruff format . to apply)
+  ```
+  For Claude: don't run `ruff format .` or `--fix`. Show the diff (`--diff`) and apply it with the Edit tool (see the no-shell-writes rule).
+- `# fmt: off` / `# fmt: on` / `# fmt: skip` around byte-array test vectors are **intentional**. Without them ruff puts one byte per line. Keep them on new vectors too. `# noqa: E501` is only for long hex-string literals. Ruff already skips comment lines that end in a URL.
 - Generating new byte vectors from avalanchejs fixtures: see `docs/references.md` §Dumping test vectors.
 
 ## Architecture (short; full version in `docs/architecture.md`)

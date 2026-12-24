@@ -41,8 +41,8 @@ class Address(BaseModel, Seder):
     def to_string(self, chain_id: str, hrp: str) -> str:
         try:
             bech32_encoded_address = encode_bech32_to_str(hrp, self.value)
-        except Exception:
-            raise SerializationError("Failed to bech32 encode address")
+        except Exception as e:
+            raise SerializationError("Failed to bech32 encode address") from e
 
         return f"{chain_id}{ADDRESS_SEP}{bech32_encoded_address}"
 
@@ -54,8 +54,8 @@ class Address(BaseModel, Seder):
 
         try:
             _, addr = decode_bech32_to_bytes(parts[1])
-        except Exception:
-            raise DeserializationError(f"Failed to decode with bech32: {data}")
+        except Exception as e:
+            raise DeserializationError(f"Failed to decode with bech32: {data}") from e
 
         return Address(value=addr)
 

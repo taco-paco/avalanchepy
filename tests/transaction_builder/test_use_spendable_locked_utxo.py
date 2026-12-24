@@ -1,4 +1,4 @@
-# Based on https://github.com/ava-labs/avalanchejs/blob/06c8738c726ea774b26b54ce8dbdc6588fe137f6/src/vms/pvm/utxoCalculationFns/useSpendableLockedUTXOs.test.ts # noqa: E501
+# Based on https://github.com/ava-labs/avalanchejs/blob/06c8738c726ea774b26b54ce8dbdc6588fe137f6/src/vms/pvm/utxoCalculationFns/useSpendableLockedUTXOs.test.ts
 
 from avalanchepy.transaction_builder.types import (
     SpendOptions,
@@ -133,7 +133,7 @@ def test_stake_covered():
     assert result.inputs[1].amount() == stakeable_utxo_amount2
 
     # still-locked UTXOs must be spent via StakeableLockIn carrying the UTXO's locktime
-    for tx_input, utxo in zip(result.inputs, [utxo1, utxo2]):
+    for tx_input, utxo in zip(result.inputs, [utxo1, utxo2], strict=True):
         assert isinstance(tx_input.input, StakeableLockIn)
         assert tx_input.input.locktime == utxo.output.locktime
 

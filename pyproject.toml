@@ -23,3 +23,13 @@ base58 = "2.1.1"
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.3"
 pytest-mock = "^3.14.0"
+ruff = "0.17.8"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+# Explicit list so upgrading ruff doesn't silently change which rules run.
+# E/W: pycodestyle, F: pyflakes, I: isort, B: bugbear, RUF100: unused noqa.
+select = ["E", "F", "W", "I", "B", "RUF100"]

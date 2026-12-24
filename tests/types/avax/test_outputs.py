@@ -312,7 +312,7 @@ def test_transferable_output():
             0x71,
             0x5C,
         ]
-    )  # noqa: E501
+    )
 
     (transferable_output, leftover) = TransferableOutput.deserialize(data, PVM_CODEC)
 

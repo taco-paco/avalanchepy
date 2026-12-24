@@ -13,8 +13,8 @@ from avalanchepy.types.seder import Codec, Seder
 
 # Input spending a StakeableLockOut UTXO whose locktime has not passed yet.
 # locktime must equal the UTXO's StakeableLockOut.locktime.
-# https://github.com/ava-labs/avalanchejs/blob/995034f7cb64015f5d6b3c2b585e9a4f32ced63e/src/serializable/pvm/stakeableLockIn.ts # noqa: E501
-# https://github.com/ava-labs/avalanchego/blob/0e994f68ab7e8b52e8c625d1fda6553e3455b400/vms/platformvm/utxo/verifier.go#L177 # noqa: E501
+# https://github.com/ava-labs/avalanchejs/blob/995034f7cb64015f5d6b3c2b585e9a4f32ced63e/src/serializable/pvm/stakeableLockIn.ts
+# https://github.com/ava-labs/avalanchego/blob/0e994f68ab7e8b52e8c625d1fda6553e3455b400/vms/platformvm/utxo/verifier.go#L177
 class StakeableLockIn(BaseModel, Seder):
     _type: ClassVar[TypeSymbols] = TypeSymbols.StakeableLockIn
 

@@ -16,7 +16,7 @@ from avalanchepy.types.avax.outputs.stakeable_lock_out import StakeableLockOut
 from avalanchepy.types.primitives.short import Short
 from avalanchepy.types.seder import Codec
 
-# based on https://github.com/ava-labs/avalanchejs/blob/06c8738c726ea774b26b54ce8dbdc6588fe137f6/src/serializable/pvm/codec.ts#L30 # noqa: E501
+# based on https://github.com/ava-labs/avalanchejs/blob/06c8738c726ea774b26b54ce8dbdc6588fe137f6/src/serializable/pvm/codec.ts#L30
 # now contains only relevant types
 PVM_CODEC = Codec(
     5 * [None]  # 0-4
