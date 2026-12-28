@@ -6,6 +6,9 @@ from avalanchepy.types.avax.create_subnet_tx import CreateSubnetTx
 from avalanchepy.types.avax.credential import Credential
 from avalanchepy.types.avax.export_tx import ExportTx
 from avalanchepy.types.avax.import_tx import ImportTx
+from avalanchepy.types.avax.increase_l1_validator_balance_tx import (
+    IncreaseL1ValidatorBalanceTx,
+)
 from avalanchepy.types.avax.inputs.secp256k1_transfer_input import (
     Secp256k1TransferInput,
 )
@@ -40,6 +43,8 @@ PVM_CODEC = Codec(
     + [AddPermissionlessDelegatorTx]  # 26
     + 7 * [None]  # 27 - 33
     + [BaseTx]  # 34
+    + 3 * [None]  # 35 - 37
+    + [IncreaseL1ValidatorBalanceTx]  # 38
 )
 
 # https://github.com/ava-labs/avalanchejs/blob/06c8738c726ea774b26b54ce8dbdc6588fe137f6/src/serializable/avm/codec.ts#L19

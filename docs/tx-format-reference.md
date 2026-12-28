@@ -62,7 +62,7 @@ Status: ✅ implemented · ⬜ missing · — not user-issuable (block-builder i
 | 35 | 0x23 | ConvertSubnetToL1Tx | ⬜ | yes (Etna) |
 | 36 | 0x24 | RegisterL1ValidatorTx | ⬜ | yes (Etna) |
 | 37 | 0x25 | SetL1ValidatorWeightTx | ⬜ | yes (Etna) |
-| 38 | 0x26 | IncreaseL1ValidatorBalanceTx | ⬜ | yes (Etna) |
+| 38 | 0x26 | IncreaseL1ValidatorBalanceTx | ✅ `IncreaseL1ValidatorBalanceTx` (serialization + signers; no builder) | yes (Etna) |
 | 39 | 0x27 | DisableL1ValidatorTx | ⬜ | yes (Etna) |
 | 40 | 0x28 | AddAutoRenewedValidatorTx | ⬜ | yes (Helicon, ACP-236) |
 | 41 | 0x29 | SetAutoRenewedValidatorConfigTx | ⬜ | yes (Helicon) |
