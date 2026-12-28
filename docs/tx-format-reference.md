@@ -43,7 +43,7 @@ Status: ✅ implemented · ⬜ missing · — not user-issuable (block-builder i
 | 13 | 0x0d | AddSubnetValidatorTx | ⬜ | yes (legacy subnets) |
 | 14 | 0x0e | AddDelegatorTx | ⬜ | rejected since Durango (parse-only) |
 | 15 | 0x0f | CreateChainTx | ⬜ | yes |
-| 16 | 0x10 | CreateSubnetTx | ⬜ | yes |
+| 16 | 0x10 | CreateSubnetTx | ✅ `CreateSubnetTx` (serialization + signers; no builder) | yes |
 | 17 | 0x11 | ImportTx | ✅ `ImportTx` (serialization + signers; no builder) | yes |
 | 18 | 0x12 | ExportTx | ✅ `ExportTx` (serialization + signers; no builder) | yes |
 | 19 | 0x13 | AdvanceTimeTx | ⬜ | — |

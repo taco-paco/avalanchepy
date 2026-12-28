@@ -2,6 +2,7 @@ from avalanchepy.types.avax.add_permissionless_delegator_tx import (
     AddPermissionlessDelegatorTx,
 )
 from avalanchepy.types.avax.base_tx import BaseTx
+from avalanchepy.types.avax.create_subnet_tx import CreateSubnetTx
 from avalanchepy.types.avax.credential import Credential
 from avalanchepy.types.avax.export_tx import ExportTx
 from avalanchepy.types.avax.import_tx import ImportTx
@@ -28,7 +29,8 @@ PVM_CODEC = Codec(
     + [Credential]  # 9
     + [None]  # 10
     + [Secp256k1OutputOwners]  # 11
-    + 5 * [None]  # 12 - 16
+    + 4 * [None]  # 12 - 15
+    + [CreateSubnetTx]  # 16
     + [ImportTx]  # 17
     + [ExportTx]  # 18
     + 2 * [None]  # 19 - 20
