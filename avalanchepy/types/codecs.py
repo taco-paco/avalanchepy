@@ -18,6 +18,7 @@ from avalanchepy.types.avax.outputs.secp256k1_transfer_output import (
     Secp256k1TransferOutput,
 )
 from avalanchepy.types.avax.outputs.stakeable_lock_out import StakeableLockOut
+from avalanchepy.types.avax.set_l1_validator_weight_tx import SetL1ValidatorWeightTx
 from avalanchepy.types.primitives.short import Short
 from avalanchepy.types.seder import Codec
 
@@ -43,7 +44,8 @@ PVM_CODEC = Codec(
     + [AddPermissionlessDelegatorTx]  # 26
     + 7 * [None]  # 27 - 33
     + [BaseTx]  # 34
-    + 3 * [None]  # 35 - 37
+    + 2 * [None]  # 35 - 36
+    + [SetL1ValidatorWeightTx]  # 37
     + [IncreaseL1ValidatorBalanceTx]  # 38
 )
 
